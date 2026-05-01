@@ -1,0 +1,4 @@
+theme: jekyll-theme-primer
+title: Pomodoro App
+description: A clean, minimal Pomodoro timer web application
+show_downloads: false

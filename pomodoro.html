@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Timer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="pomodoro.css" />
+</head>
+<body>
+<div class="app">
+  <div class="header"><h1>Pomodoro</h1></div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-mode="focus">Focus</button>
+    <button class="tab" data-mode="short">Short break</button>
+    <button class="tab" data-mode="long">Long break</button>
+  </div>
+
+  <div class="dots" id="dots"></div>
+
+  <div class="ring-wrap" id="ring-wrap">
+    <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+      <circle class="ring-bg" cx="120" cy="120" r="104" fill="none" stroke-width="10"/>
+      <circle class="ring-progress" id="ring" cx="120" cy="120" r="104" fill="none" stroke-width="10"
+        stroke-dasharray="653.45" stroke-dashoffset="0"/>
+    </svg>
+    <div class="timer-center">
+      <div class="time-text" id="display">25:00</div>
+      <div class="mode-text" id="mode-label">Focus</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-icon" id="btn-reset" title="Reset">&#8635;</button>
+    <button class="btn-main" id="btn-start">Start</button>
+    <button class="btn-icon" id="btn-skip" title="Skip to next">&#9654;&#9654;</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-val" id="stat-sessions">0</div><div class="stat-lbl">Sessions</div></div>
+    <div class="stat"><div class="stat-val" id="stat-focus">0m</div><div class="stat-lbl">Focus time</div></div>
+    <div class="stat"><div class="stat-val" id="stat-streak">0</div><div class="stat-lbl">Streak</div></div>
+  </div>
+
+  <button class="settings-btn" id="settings-toggle">&#9881; Settings</button>
+
+  <div class="settings-panel" id="settings-panel">
+    <div class="setting-row">
+      <span class="setting-lbl">Focus (min)</span>
+      <div class="setting-ctrl">
+        <button class="num-btn" data-setting="focus" data-dir="-1">&#8722;</button>
+        <span class="num-val" id="set-focus">25</span>
+        <button class="num-btn" data-setting="focus" data-dir="1">+</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-lbl">Short break (min)</span>
+      <div class="setting-ctrl">
+        <button class="num-btn" data-setting="short" data-dir="-1">&#8722;</button>
+        <span class="num-val" id="set-short">5</span>
+        <button class="num-btn" data-setting="short" data-dir="1">+</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-lbl">Long break (min)</span>
+      <div class="setting-ctrl">
+        <button class="num-btn" data-setting="long" data-dir="-1">&#8722;</button>
+        <span class="num-val" id="set-long">15</span>
+        <button class="num-btn" data-setting="long" data-dir="1">+</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-lbl">Sessions per cycle</span>
+      <div class="setting-ctrl">
+        <button class="num-btn" data-setting="cycle" data-dir="-1">&#8722;</button>
+        <span class="num-val" id="set-cycle">4</span>
+        <button class="num-btn" data-setting="cycle" data-dir="1">+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="pomodoro.js"></script>
+</body>
+</html>
